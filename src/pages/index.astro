@@ -1,0 +1,1156 @@
+---
+import "../styles/global.css";
+import {
+  BRANCHES,
+  PROGRAMS,
+  ACADEMIC_PILLARS,
+  CONSULTATION_ASSURANCES,
+  INQUIRY_GOALS,
+  FAQS,
+  buildWaUrl,
+  type BranchId,
+} from "../data/segaran";
+
+const defaultBranch = BRANCHES.dempo;
+const defaultProgram = PROGRAMS[1];
+const defaultGoal = INQUIRY_GOALS[1];
+const branchOrder: BranchId[] = ["dempo", "bangau"];
+const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
+  "Halo Admin Bimbel Segaran Palembang, saya ingin menanyakan jadwal kelas dan biaya les."
+)}`;
+---
+
+<!doctype html>
+<html lang="id" class="h-full antialiased">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bimbel Segaran Palembang | Calistung, TK, SD, SMP, SMA &amp; Bahasa Inggris</title>
+    <meta
+      name="description"
+      content="Bimbingan belajar &amp; kursus Bahasa Inggris di Palembang (Cabang Dempo Dalam &amp; Bangau). Dari Calistung, TK, SD, SMP, hingga Matematika &amp; IPA SMA."
+    />
+    <meta property="og:title" content="Bimbel Segaran Palembang | Calistung, TK, SD, SMP, SMA &amp; Bahasa Inggris" />
+    <meta
+      property="og:description"
+      content="Tersedia di 2 lokasi Palembang: Jl. Aiptu K.S. Tubun No. 1006B (Dempo Dalam) &amp; Jl. Bangau No. 1104. Konsultasi jadwal via WhatsApp."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content="https://bimbel-segaran-lp.vercel.app/images/og-preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://bimbel-segaran-lp.vercel.app/images/og-preview.jpg" />
+  </head>
+
+  <body class="min-h-full flex flex-col bg-white text-[#25364a]">
+    <!-- Header / Masthead -->
+    <header class="sticky top-0 z-40 border-b border-[#0f2a4a]/10 bg-white/90 backdrop-blur-md">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+        <a href="#" class="flex items-center gap-3" aria-label="Beranda Bimbel Segaran Palembang">
+          <img
+            src="/images/logo-segaran.png"
+            alt="Bimbel Segaran"
+            width="520"
+            height="182"
+            class="h-11 w-auto sm:h-12 object-contain"
+          />
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#0f2a4a]">
+          <a href="#program" class="hover:text-[#0284c7] transition-colors">Program</a>
+          <a href="#keunggulan" class="hover:text-[#0284c7] transition-colors">Keunggulan</a>
+          <a href="#alur" class="hover:text-[#0284c7] transition-colors">Cara Daftar</a>
+          <a href="#lokasi" class="hover:text-[#0284c7] transition-colors">2 Lokasi</a>
+          <a href="#faq" class="hover:text-[#0284c7] transition-colors">FAQ</a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <a
+            data-wa-nav
+            href={buildWaUrl(defaultBranch)}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="soft-btn hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-bold text-[#0f2a4a] hover:bg-[#f2f8fe]"
+          >
+            Chat Admin
+          </a>
+
+          <button
+            id="mobile-menu-toggle"
+            type="button"
+            aria-label="Buka menu"
+            aria-expanded="false"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#0f2a4a]/15 bg-white text-[#0f2a4a] shadow-sm md:hidden"
+          >
+            <svg id="icon-menu-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+            <svg id="icon-menu-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-menu-drawer" class="hidden border-t border-[#0f2a4a]/10 bg-white px-4 py-4 md:hidden">
+        <div class="flex flex-col gap-3 text-sm font-semibold text-[#0f2a4a]">
+          <a href="#program" class="mobile-nav-link py-1">Program Belajar</a>
+          <a href="#keunggulan" class="mobile-nav-link py-1">Kenapa Segaran</a>
+          <a href="#alur" class="mobile-nav-link py-1">Cara Daftar</a>
+          <a href="#lokasi" class="mobile-nav-link py-1">2 Lokasi Palembang</a>
+          <a href="#faq" class="mobile-nav-link py-1">FAQ Orang Tua</a>
+          <a
+            id="mobile-drawer-wa"
+            href={generalWaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="soft-btn mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#f4b942] px-4 py-2.5 text-sm font-bold text-[#0f2a4a]"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+            </svg>
+            <span id="mobile-drawer-wa-label">Chat Admin via WA</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 pb-20 md:pb-0">
+      <!-- Warm Academic Hero (DNA: Bimbel Serif + Cerulean Swoosh + Gold Sparkle) -->
+      <section class="relative overflow-hidden hero-segaran-aura">
+        <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 md:pt-12">
+          <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
+            <!-- Left: Hook, Relevance, Unified Branch Switcher, Single Primary CTA -->
+            <div class="lg:col-span-6 lg:pb-12">
+              <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#b4822c]">
+                <svg class="h-3.5 w-3.5 text-[#f4b942]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
+                </svg>
+                <span>Bimbel Tatap Muka Palembang</span>
+              </p>
+
+              <h1 class="text-4xl font-bold leading-[1.14] tracking-[-0.02em] text-[#0f2a4a] sm:text-5xl lg:text-[3.25rem]">
+                Belajar Lebih Terarah,
+                <span class="block mt-1">
+                  PR &amp; Ujian{" "}
+                  <span class="text-[#0284c7] underline decoration-[#f4b942]/80 decoration-[4px] underline-offset-[6px]">
+                    Lebih Siap.
+                  </span>
+                </span>
+              </h1>
+
+              <p class="mt-5 max-w-[54ch] text-base leading-[1.65] text-[#25364a] sm:text-lg">
+                Les tatap muka di Palembang untuk{" "}
+                <strong class="font-semibold text-[#0f2a4a]">Batita, TK &amp; Calistung</strong>,{" "}
+                <strong class="font-semibold text-[#0f2a4a]">SD–SMP</strong>,{" "}
+                <strong class="font-semibold text-[#0f2a4a]">Matematika &amp; IPA SMA</strong>, hingga{" "}
+                <strong class="font-semibold text-[#0f2a4a]">Bahasa Inggris</strong>.
+              </p>
+
+              <!-- Unified Branch Switcher (Soft Pills: Neutral Equal Before Select -> Solid Navy + Check After Select) -->
+              <div id="hero-branch-switcher" class="mt-6 flex flex-wrap items-center gap-2">
+                <span id="branch-prompt-label" class="w-full sm:w-auto sm:mr-1 text-xs font-bold uppercase tracking-[0.06em] text-[#0284c7]">
+                  Pilih cabang terdekat:
+                </span>
+                {branchOrder.map((bId) => {
+                  const branch = BRANCHES[bId];
+                  return (
+                    <button
+                      type="button"
+                      data-branch-btn={branch.id}
+                      aria-pressed="false"
+                      class="inline-flex items-center gap-1.5 rounded-full border border-[#0f2a4a]/20 bg-white px-4 py-1.5 text-xs font-bold text-[#0f2a4a] shadow-xs hover:border-[#0284c7]/50 hover:bg-[#f2f8fe] transition-colors"
+                    >
+                      <svg data-branch-check={branch.id} class="hidden h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                      <span>{branch.shortLabel}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-4">
+                <a
+                  id="hero-wa-cta"
+                  href={generalWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="soft-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f4b942] px-7 py-3.5 text-sm font-bold text-[#0f2a4a]"
+                >
+                  <svg class="h-4 w-4 text-[#0f2a4a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                  </svg>
+                  <span id="hero-wa-cta-label">Tanya Jadwal via WA</span>
+                </a>
+                <a
+                  href="#program"
+                  class="inline-flex items-center gap-1.5 text-sm font-bold text-[#0284c7] hover:text-[#0f2a4a] transition-colors"
+                >
+                  Lihat program
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+
+              <p class="mt-3 text-xs leading-[1.5] text-[#526375]">
+                Tanya jadwal &amp; biaya gratis via WhatsApp · Belum cocok, tidak wajib daftar
+              </p>
+            </div>
+
+            <!-- Right Composition: Soft Cerulean Swoosh Backdrop + Cutout Grounded on Gold Band -->
+            <div class="relative z-20 flex flex-col items-center lg:col-span-6 lg:self-end lg:-mb-[84px]">
+              <div class="relative w-full max-w-[380px] lg:max-w-[440px]">
+                <!-- Flowing Cerulean-to-Sky Swoosh Echoing the Logo Silhouette -->
+                <svg
+                  class="pointer-events-none absolute -top-4 left-1/2 -z-10 h-[92%] w-[96%] -translate-x-1/2"
+                  viewBox="0 0 420 440"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="segaranSwoosh" x1="40" y1="360" x2="360" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.06" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M44 370C20 270 72 136 196 86C290 48 378 106 382 214C386 306 330 398 214 410C122 420 62 418 44 370Z"
+                    fill="url(#segaranSwoosh)"
+                  />
+                  <path
+                    d="M38 308C68 184 176 74 338 56"
+                    stroke="#0ea5e9"
+                    stroke-opacity="0.24"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                </svg>
+
+                <img
+                  src="/images/hero-student.png"
+                  alt="Siswa Bimbel Segaran Palembang membawa buku pelajaran"
+                  width="648"
+                  height="920"
+                  class="hero-rise mx-auto block h-auto w-[245px] sm:w-[295px] lg:w-[320px] [filter:drop-shadow(0_18px_28px_rgba(15,42,74,0.14))]"
+                />
+
+                <!-- Desktop/Tablet Floating Soft Pills (Contextual Icons, Zero Generic Circles) -->
+                <a
+                  href="#program"
+                  data-hero-pill="tk"
+                  style="animation-delay: 60ms;"
+                  class="soft-pill pill-pop hidden sm:flex absolute top-[38%] -left-2 lg:-left-6 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                  </svg>
+                  Calistung &amp; TK
+                </a>
+
+                <a
+                  href="#program"
+                  data-hero-pill="sma"
+                  style="animation-delay: 120ms;"
+                  class="soft-pill pill-pop hidden sm:flex absolute top-[44%] -right-2 lg:-right-4 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#b4822c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+                    <path d="M8.5 2h7" />
+                    <path d="M7 16h10" />
+                  </svg>
+                  Mat &amp; IPA SMA
+                </a>
+
+                <a
+                  href="#program"
+                  data-hero-pill="sd"
+                  style="animation-delay: 180ms;"
+                  class="soft-pill pill-pop hidden sm:flex absolute bottom-[27%] -left-2 lg:-left-4 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#0f2a4a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  SD &amp; SMP
+                </a>
+
+                <a
+                  href="#program"
+                  data-hero-pill="english"
+                  style="animation-delay: 240ms;"
+                  class="soft-pill pill-pop hidden sm:flex absolute bottom-[13%] right-0 lg:-right-1 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                  Bahasa Inggris
+                </a>
+              </div>
+
+              <!-- Mobile-only Clean 2x2 Program Pills Below Cutout -->
+              <div class="mt-3 mb-5 grid w-full grid-cols-2 gap-2.5 sm:hidden">
+                <a
+                  href="#program"
+                  data-hero-pill="tk"
+                  class="soft-pill flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-[#0f2a4a]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                  </svg>
+                  <span>Calistung &amp; TK</span>
+                </a>
+                <a
+                  href="#program"
+                  data-hero-pill="sd"
+                  class="soft-pill flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-[#0f2a4a]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#0f2a4a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                  </svg>
+                  <span>SD &amp; SMP</span>
+                </a>
+                <a
+                  href="#program"
+                  data-hero-pill="sma"
+                  class="soft-pill flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-[#0f2a4a]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#b4822c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2" />
+                    <path d="M8.5 2h7" />
+                    <path d="M7 16h10" />
+                  </svg>
+                  <span>Mat &amp; IPA SMA</span>
+                </a>
+                <a
+                  href="#program"
+                  data-hero-pill="english"
+                  class="soft-pill flex items-center gap-2 rounded-full bg-white px-3 py-2 text-xs font-bold text-[#0f2a4a]"
+                >
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                    <path d="M2 12h20" />
+                  </svg>
+                  <span>Bahasa Inggris</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Gold Brand Band (Warm Metallic Gold Gradient, Clean Breathing Anchor) -->
+        <div class="relative z-10 border-y border-[#0f2a4a]/10 bg-gradient-to-r from-[#f7c95c] via-[#f4b942] to-[#e8ab32]">
+          <div class="mx-auto max-w-6xl px-4 py-5 sm:px-6 lg:py-6">
+            <div class="flex flex-col gap-1.5 lg:max-w-[50%]">
+              <span class="text-xs font-bold uppercase tracking-[0.06em] text-[#0f2a4a]/75">
+                2 Lokasi di Palembang
+              </span>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-base font-bold text-[#0f2a4a] sm:text-lg">
+                <a href="#lokasi" class="hover:underline underline-offset-4">
+                  Cabang Dempo Dalam
+                </a>
+                <span aria-hidden="true" class="text-[#0f2a4a]/45">·</span>
+                <a href="#lokasi" class="hover:underline underline-offset-4">
+                  Cabang Bangau
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Warm Editorial Contrast Section (#keunggulan) -->
+      <section id="keunggulan" class="border-b border-[#0f2a4a]/10 bg-[#f7fbff] py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+            <!-- Left: Core Promise + Clean Editorial Contrast -->
+            <div class="lg:col-span-5">
+              <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-3xl">
+                Bukan Sekadar Mengulang Materi, Anak Dibimbing Sampai Paham.
+              </h2>
+              <p class="mt-3 max-w-[44ch] text-base leading-[1.6] text-[#526375]">
+                Pendampingan tatap muka membantu anak mengejar pelajaran harian sebelum tugas menumpuk.
+              </p>
+
+              <!-- Editorial Hairline Comparison (Zero Dark SaaS Card) -->
+              <div data-reveal="left" class="mt-8 space-y-5">
+                <div class="border-l-2 border-[#cbd5e1] pl-4">
+                  <span class="text-xs font-bold uppercase tracking-[0.06em] text-[#64748b]">
+                    Belajar Sendiri di Rumah
+                  </span>
+                  <p class="mt-1 text-sm leading-[1.6] text-[#526375]">
+                    Orang tua sibuk, metode pelajaran sekolah berubah, dan PR malam sering berakhir terburu-buru tanpa benar-benar paham.
+                  </p>
+                </div>
+                <div class="border-l-2 border-[#0284c7] pl-4">
+                  <span class="text-xs font-bold uppercase tracking-[0.06em] text-[#0284c7]">
+                    Di Kelas Bimbel Segaran
+                  </span>
+                  <p class="mt-1 text-sm leading-[1.6] text-[#0f2a4a]">
+                    Tugas dibedah bertahap bersama pengajar, pertanyaan langsung dijawab di tempat, dan anak pulang dengan PR yang sudah tuntas dipahami.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Editorial Numbered Pillars (Zero Generic Cards, Zero Icon Boxes) -->
+            <div class="divide-y divide-[#0f2a4a]/10 border-t border-b border-[#0f2a4a]/10 lg:col-span-7">
+              {ACADEMIC_PILLARS.map((pillar, idx) => (
+                <div
+                  data-reveal="up"
+                  style={`transition-delay: ${idx * 80}ms;`}
+                  class="flex items-start gap-5 py-6 sm:gap-7 sm:py-7"
+                >
+                  <span class="font-display tabular-nums text-2xl font-bold leading-none text-[#0284c7] sm:text-3xl">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 class="text-lg font-bold leading-[1.3] text-[#0f2a4a]">
+                      {pillar.title}
+                    </h3>
+                    <p class="mt-1.5 max-w-[54ch] text-sm leading-[1.65] text-[#526375]">
+                      {pillar.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Academic Curriculum Index -->
+      <section id="program" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div class="max-w-[65ch]">
+          <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-4xl">
+            Pilih Program Sesuai Jenjang Anak
+          </h2>
+          <p class="mt-3 text-base leading-[1.6] text-[#526375]">
+            Pilih jenjang di bawah ini untuk melihat materi belajar dan menanyakan jadwal kelasnya.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-8 pt-4 lg:grid-cols-12 lg:items-start">
+          <div
+            role="tablist"
+            aria-label="Jenjang program belajar"
+            class="flex flex-col gap-2.5 lg:col-span-4"
+          >
+            {PROGRAMS.map((program) => {
+              const selected = program.id === defaultProgram.id;
+              return (
+                <button
+                  type="button"
+                  role="tab"
+                  data-program-tab={program.id}
+                  aria-selected={selected ? "true" : "false"}
+                  class={`flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all ${
+                    selected
+                      ? "border-[#0284c7] bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white shadow-[0_10px_24px_-8px_rgba(2,132,199,0.38)]"
+                      : "border-[#0f2a4a]/10 bg-white text-[#0f2a4a] hover:border-[#0284c7]/40 hover:bg-[#f2f8fe]/70"
+                  }`}
+                >
+                  <div>
+                    <span class="block text-sm font-bold">{program.label}</span>
+                    <span
+                      data-program-meta={program.id}
+                      class={`mt-0.5 block text-xs ${
+                        selected ? "text-white/85" : "text-[#526375]"
+                      }`}
+                    >
+                      {program.shortMeta}
+                    </span>
+                  </div>
+                  <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
+                </button>
+              );
+            })}
+          </div>
+
+          <div id="program-detail-panel" class="rounded-2xl border border-[#0f2a4a]/10 bg-[#f6fafe] p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.12)] sm:p-8 lg:col-span-8">
+            <span
+              id="program-target-note"
+              class="inline-block rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#92400e]"
+            >
+              {defaultProgram.targetNote}
+            </span>
+            <h3
+              id="program-headline"
+              class="mt-3 text-2xl font-bold leading-[1.2] tracking-[-0.015em] text-[#0f2a4a] sm:text-3xl"
+            >
+              {defaultProgram.headline}
+            </h3>
+            <p
+              id="program-summary"
+              class="mt-3 max-w-[65ch] text-base leading-[1.6] text-[#25364a]"
+            >
+              {defaultProgram.summary}
+            </p>
+
+            <ul id="program-focus-list" class="mt-6 space-y-3 border-t border-[#0f2a4a]/15 pt-5 text-sm leading-[1.55] text-[#25364a]">
+              {defaultProgram.focusList.map((item) => (
+                <li class="flex items-start gap-2.5">
+                  <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <polyline points="22 4 12 14.01 9 11.01" />
+                  </svg>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-7">
+              <a
+                id="program-wa-cta"
+                href={`https://wa.me/6285609707582?text=${encodeURIComponent(`Halo Admin Bimbel Segaran Palembang, saya ingin menanyakan jadwal kelas dan biaya les untuk kelas ${defaultProgram.label}.`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="soft-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#f4b942] px-6 py-3 text-sm font-bold text-[#0f2a4a]"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span id="program-wa-label">
+                  Tanya Jadwal via WA
+                </span>
+              </a>
+              <p class="mt-2.5 text-xs text-[#526375]">
+                Jadwal jam belajar &amp; biaya menyesuaikan jenjang anak
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Guided Quick Inquiry Section (#alur) -->
+      <section id="alur" class="border-y border-[#0f2a4a]/10 bg-[#f2f8fe] py-14 md:py-20">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
+            <!-- Left: Remove Uncertainty Around Messaging Admin -->
+            <div class="lg:col-span-5">
+              <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-3xl">
+                Tanya Jadwal Tanpa Ribet &amp; Tanpa Paksaan Daftar
+              </h2>
+              <p class="mt-3 max-w-[44ch] text-base leading-[1.6] text-[#25364a]">
+                Bingung mau mulai chat dari mana? Pilih fokus kebutuhan anak, lalu kirim pesan yang sudah tersusun otomatis ke admin cabang.
+              </p>
+
+              <ul class="mt-6 space-y-3 border-t border-[#0f2a4a]/15 pt-5 text-sm leading-[1.55] text-[#25364a]">
+                {CONSULTATION_ASSURANCES.map((item) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <!-- Right: 10-Second WhatsApp Message Builder -->
+            <div class="lg:col-span-7">
+              <div class="rounded-2xl border border-[#0f2a4a]/10 bg-white p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.12)] sm:p-7">
+                <p class="text-xs font-bold uppercase tracking-[0.05em] text-[#526375]">
+                  1. Pilih fokus kebutuhan anak:
+                </p>
+
+                <div class="mt-3 flex flex-wrap gap-2">
+                  {INQUIRY_GOALS.map((goal) => {
+                    const selected = goal.id === defaultGoal.id;
+                    return (
+                      <button
+                        type="button"
+                        data-goal-btn={goal.id}
+                        data-goal-label={goal.label}
+                        aria-pressed={selected ? "true" : "false"}
+                        class={`rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
+                          selected
+                            ? "border-[#0284c7] bg-[#0284c7] text-white shadow-[0_6px_16px_-6px_rgba(2,132,199,0.4)]"
+                            : "border-[#0f2a4a]/15 bg-[#f9fbfd] text-[#0f2a4a] hover:border-[#0284c7]/50"
+                        }`}
+                      >
+                        {goal.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div class="mt-5">
+                  <p class="text-xs font-bold uppercase tracking-[0.05em] text-[#526375]">
+                    2. Preview pesan WhatsApp siap kirim:
+                  </p>
+                  <div id="alur-wa-preview-box" class="mt-2 rounded-lg border border-[#dce4ee] bg-[#f9fbfd] p-4 text-sm leading-[1.6] text-[#25364a]">
+                    <p id="alur-wa-preview">
+                      Halo Admin Bimbel Segaran Palembang, saya ingin menanyakan jadwal kelas {defaultProgram.label} dan rincian biaya untuk kebutuhan {defaultGoal.label}.
+                    </p>
+                  </div>
+                </div>
+
+                <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <a
+                    id="alur-wa-cta"
+                    href={`https://wa.me/6285609707582?text=${encodeURIComponent(`Halo Admin Bimbel Segaran Palembang, saya ingin menanyakan jadwal kelas ${defaultProgram.label} dan rincian biaya untuk kebutuhan ${defaultGoal.label}.`)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="soft-btn inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#f4b942] px-7 py-3 text-sm font-bold text-[#0f2a4a]"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span id="alur-wa-label">Kirim Pertanyaan via WA</span>
+                  </a>
+                  <span class="text-xs text-[#526375]">
+                    Cabang &amp; jenjang mengikuti pilihan Anda di atas
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2 Official Locations -->
+      <section id="lokasi" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
+        <div class="max-w-[65ch]">
+          <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-4xl">
+            2 Lokasi Bimbel Segaran di Palembang
+          </h2>
+          <p class="mt-3 text-base leading-[1.6] text-[#526375]">
+            Pilih cabang yang paling mudah dijangkau dari rumah atau sekolah anak.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-2">
+          {branchOrder.map((bId) => {
+            const branch = BRANCHES[bId];
+            return (
+              <div
+                class="rounded-2xl border border-[#0f2a4a]/10 bg-white p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.1)] sm:p-7"
+              >
+                <span
+                  class={`inline-block rounded-full px-3 py-1 text-xs font-bold ${
+                    bId === "dempo"
+                      ? "bg-[#0f2a4a] text-white"
+                      : "bg-[#0284c7] text-white"
+                  }`}
+                >
+                  {branch.shortLabel}
+                </span>
+                <h3 class="mt-3 text-xl font-bold leading-[1.25] text-[#0f2a4a]">
+                  {branch.name}
+                </h3>
+                <p class="mt-2 text-sm leading-[1.6] text-[#25364a]">
+                  {branch.address}
+                </p>
+                <div class="mt-4 space-y-1.5 text-sm text-[#526375]">
+                  <p>
+                    WhatsApp:{" "}
+                    <bdi class="tabular-nums font-semibold text-[#0f2a4a]">
+                      {branch.waDisplay}
+                    </bdi>
+                  </p>
+                  <p>
+                    <a
+                      href={branch.igUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1.5 font-semibold text-[#0284c7] underline underline-offset-4"
+                    >
+                      <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                      {branch.igHandle}
+                    </a>
+                  </p>
+                </div>
+
+                <div class="mt-6 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
+                  <a
+                    href={buildWaUrl(branch)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-event={`wa_card_${branch.id}`}
+                    class="soft-btn inline-flex items-center justify-center gap-1.5 rounded-full bg-[#f4b942] px-4 py-2.5 text-xs sm:px-6 sm:text-sm font-bold text-[#0f2a4a]"
+                  >
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                    </svg>
+                    <span>Chat {branch.shortLabel}</span>
+                  </a>
+                  <a
+                    href={branch.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-event={`maps_card_${branch.id}`}
+                    class="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#0f2a4a]/20 bg-white px-4 py-2.5 text-xs sm:px-5 sm:text-sm font-bold text-[#0f2a4a] hover:border-[#0284c7]/50 hover:bg-[#f2f8fe] transition-colors"
+                  >
+                    <span>Google Maps</span>
+                    <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" x2="21" y1="14" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="border-t border-[#dce4ee] bg-white py-14 md:py-20">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-3xl">
+              Pertanyaan Orang Tua
+            </h2>
+            <p class="mt-3 max-w-[40ch] text-sm leading-[1.6] text-[#526375]">
+              Belum wajib langsung mendaftar saat menghubungi admin. Silakan tanyakan jadwal dan kecocokan kelas terlebih dahulu.
+            </p>
+            <div class="mt-6">
+              <a
+                id="faq-wa-cta"
+                href={generalWaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="soft-btn inline-flex items-center justify-center gap-2 rounded-full bg-[#f4b942] px-6 py-2.5 text-sm font-bold text-[#0f2a4a]"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+                </svg>
+                <span id="faq-wa-label">Tanya Admin via WA</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="divide-y divide-[#dce4ee] border-y border-[#dce4ee] lg:col-span-8">
+            {FAQS.map((faq, index) => {
+              const isOpen = index === 0;
+              return (
+                <div class="py-4" data-faq-item={index}>
+                  <button
+                    type="button"
+                    data-faq-btn={index}
+                    aria-expanded={isOpen ? "true" : "false"}
+                    class="flex w-full items-center justify-between gap-4 text-left font-bold leading-[1.4] text-[#0f2a4a]"
+                  >
+                    <span>{faq.question}</span>
+                    <svg
+                      data-faq-chevron={index}
+                      class={`h-5 w-5 shrink-0 text-[#526375] transition-transform ${isOpen ? "rotate-180" : ""}`}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </button>
+                  <p
+                    data-faq-answer={index}
+                    class={`mt-2.5 max-w-[65ch] text-sm leading-[1.6] text-[#526375] ${isOpen ? "" : "hidden"}`}
+                  >
+                    {faq.answer}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#0f2a4a]/10 bg-gradient-to-r from-[#f7c95c] via-[#f4b942] to-[#e8ab32] py-7 pb-20 md:pb-7">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 text-sm text-[#0f2a4a] sm:flex-row sm:items-center sm:justify-between sm:px-6">
+        <p class="font-bold">
+          Bimbel Segaran Palembang · Dempo Dalam &amp; Bangau
+        </p>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold">
+          <a
+            href="https://www.instagram.com/bimbel_segaran/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            @bimbel_segaran
+          </a>
+          <a
+            href="https://www.instagram.com/bimbelsegaran_dempo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+            </svg>
+            @bimbelsegaran_dempo
+          </a>
+          <a
+            href="https://www.youtube.com/@BimbelSegaranbangau"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 hover:underline underline-offset-4"
+          >
+            <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
+              <path d="m10 15 5-3-5-3v6Z" />
+            </svg>
+            @BimbelSegaranbangau
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Flush Mobile Bar (Revealed After Scrolling Past Hero) -->
+    <div id="sticky-mobile-wrapper" class="pointer-events-none fixed inset-x-0 bottom-0 z-40 translate-y-full opacity-0 transition-all duration-200 md:hidden">
+      <div id="sticky-mobile-inner" class="pointer-events-none flex items-center justify-between gap-3 border-t border-[#0f2a4a]/15 bg-white/95 backdrop-blur-md px-4 py-3 shadow-[0_-8px_24px_-8px_rgba(15,42,74,0.12)]">
+        <div class="min-w-0">
+          <p id="sticky-branch-name" class="truncate text-xs font-bold text-[#0f2a4a]">
+            Bimbel Segaran Palembang
+          </p>
+          <p id="sticky-program-name" class="truncate text-xs text-[#526375]">
+            {defaultProgram.label}
+          </p>
+        </div>
+        <a
+          id="sticky-wa-cta"
+          href={`https://wa.me/6285609707582?text=${encodeURIComponent(`Halo Admin Bimbel Segaran Palembang, saya ingin menanyakan jadwal kelas dan biaya les untuk kelas ${defaultProgram.label}.`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="soft-btn inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#f4b942] px-4 py-2 text-xs font-bold text-[#0f2a4a]"
+        >
+          <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+          </svg>
+          Chat WA
+        </a>
+      </div>
+    </div>
+
+    <script define:vars={{ BRANCHES, PROGRAMS, INQUIRY_GOALS }}>
+      let activeBranchId = null;
+      let activeProgramId = "sd";
+      let activeGoalId = "pr";
+
+      function getTargetBranch() {
+        return activeBranchId ? BRANCHES[activeBranchId] : null;
+      }
+
+      function buildWa(branch, programLabel) {
+        const suffix = programLabel ? ` untuk kelas ${programLabel}` : "";
+        if (!branch) {
+          const text = `Halo Admin Bimbel Segaran Palembang, saya ingin menanyakan jadwal kelas dan biaya les${suffix}.`;
+          return `https://wa.me/6285609707582?text=${encodeURIComponent(text)}`;
+        }
+        const text = `Halo Admin Bimbel Segaran (${branch.shortLabel}), saya ingin menanyakan jadwal kelas dan biaya les${suffix}.`;
+        return `https://wa.me/${branch.waNumber}?text=${encodeURIComponent(text)}`;
+      }
+
+      function triggerOnceClass(el, className) {
+        if (!el) return;
+        el.classList.remove(className);
+        void el.offsetWidth;
+        el.classList.add(className);
+      }
+
+      function syncInquiryBuilder(animate = false) {
+        const branch = getTargetBranch();
+        const program = PROGRAMS.find((p) => p.id === activeProgramId) || PROGRAMS[1];
+        const goal = INQUIRY_GOALS.find((g) => g.id === activeGoalId) || INQUIRY_GOALS[1];
+        const branchText = branch ? `(${branch.shortLabel})` : "Palembang";
+        const waNumber = branch ? branch.waNumber : "6285609707582";
+        const msg = `Halo Admin Bimbel Segaran ${branchText}, saya ingin menanyakan jadwal kelas ${program.label} dan rincian biaya untuk kebutuhan ${goal.label}.`;
+
+        document.querySelectorAll("[data-goal-btn]").forEach((btn) => {
+          const selected = btn.getAttribute("data-goal-btn") === activeGoalId;
+          btn.setAttribute("aria-pressed", String(selected));
+          btn.className = `rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
+            selected
+              ? "border-[#0284c7] bg-[#0284c7] text-white shadow-[0_6px_16px_-6px_rgba(2,132,199,0.4)]"
+              : "border-[#0f2a4a]/15 bg-[#f9fbfd] text-[#0f2a4a] hover:border-[#0284c7]/50"
+          }`;
+        });
+
+        const previewBoxEl = document.getElementById("alur-wa-preview-box");
+        const previewEl = document.getElementById("alur-wa-preview");
+        const ctaEl = document.getElementById("alur-wa-cta");
+        const labelEl = document.getElementById("alur-wa-label");
+        if (previewEl) previewEl.textContent = msg;
+        if (animate) triggerOnceClass(previewBoxEl, "preview-flash");
+        if (ctaEl) ctaEl.setAttribute("href", `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`);
+        if (labelEl) {
+          labelEl.textContent = branch
+            ? `Kirim ke Admin ${branch.shortLabel}`
+            : "Kirim Pertanyaan via WA";
+        }
+      }
+
+      function trackEvent(name, detail) {
+        if (typeof window !== "undefined") {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: name, ...detail });
+        }
+      }
+
+      function syncBranchUI() {
+        const branch = getTargetBranch();
+        const program = PROGRAMS.find((p) => p.id === activeProgramId) || PROGRAMS[1];
+
+        document.querySelectorAll("[data-branch-btn]").forEach((btn) => {
+          const id = btn.getAttribute("data-branch-btn");
+          const selected = id === activeBranchId;
+          btn.setAttribute("aria-pressed", String(selected));
+          btn.className = `inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-xs font-bold transition-colors ${
+            selected
+              ? "border-[#0f2a4a] bg-[#0f2a4a] text-white shadow-sm"
+              : "border-[#0f2a4a]/20 bg-white text-[#0f2a4a] shadow-xs hover:border-[#0284c7]/50 hover:bg-[#f2f8fe]"
+          }`;
+          const checkIcon = btn.querySelector("[data-branch-check]");
+          if (checkIcon) {
+            checkIcon.classList.toggle("hidden", !selected);
+          }
+        });
+
+        const heroWa = document.getElementById("hero-wa-cta");
+        const heroWaLabel = document.getElementById("hero-wa-cta-label");
+        if (heroWa) heroWa.setAttribute("href", buildWa(branch));
+        if (heroWaLabel) {
+          heroWaLabel.textContent = branch
+            ? `Tanya Jadwal ${branch.shortLabel}`
+            : "Tanya Jadwal via WA";
+        }
+
+        const navWa = document.querySelector("[data-wa-nav]");
+        if (navWa) navWa.setAttribute("href", buildWa(branch));
+
+        const stickyName = document.getElementById("sticky-branch-name");
+        const stickyWa = document.getElementById("sticky-wa-cta");
+        if (stickyName) stickyName.textContent = branch ? branch.name : "Bimbel Segaran Palembang";
+        if (stickyWa) stickyWa.setAttribute("href", buildWa(branch, program.label));
+
+        const progWa = document.getElementById("program-wa-cta");
+        const progWaLabel = document.getElementById("program-wa-label");
+        if (progWa) progWa.setAttribute("href", buildWa(branch, program.label));
+        if (progWaLabel) {
+          progWaLabel.textContent = branch
+            ? `Tanya Jadwal · ${branch.shortLabel}`
+            : "Tanya Jadwal via WA";
+        }
+
+        const faqWa = document.getElementById("faq-wa-cta");
+        const faqWaLabel = document.getElementById("faq-wa-label");
+        if (faqWa) faqWa.setAttribute("href", buildWa(branch));
+        if (faqWaLabel) {
+          faqWaLabel.textContent = branch
+            ? `Tanya Admin ${branch.shortLabel}`
+            : "Tanya Admin via WA";
+        }
+
+        const drawerWa = document.getElementById("mobile-drawer-wa");
+        const drawerWaLabel = document.getElementById("mobile-drawer-wa-label");
+        if (drawerWa) drawerWa.setAttribute("href", buildWa(branch));
+        if (drawerWaLabel) {
+          drawerWaLabel.textContent = branch
+            ? `Chat Admin ${branch.shortLabel}`
+            : "Chat Admin via WA";
+        }
+
+        syncInquiryBuilder(true);
+      }
+
+      function syncProgramUI(animate = false) {
+        const branch = getTargetBranch();
+        const program = PROGRAMS.find((p) => p.id === activeProgramId) || PROGRAMS[1];
+
+        document.querySelectorAll("[data-program-tab]").forEach((tab) => {
+          const id = tab.getAttribute("data-program-tab");
+          const selected = id === activeProgramId;
+          tab.setAttribute("aria-selected", String(selected));
+          tab.className = `flex items-center justify-between rounded-xl border px-4 py-3.5 text-left transition-all ${
+            selected
+              ? "border-[#0284c7] bg-gradient-to-r from-[#0284c7] to-[#0ea5e9] text-white shadow-[0_10px_24px_-8px_rgba(2,132,199,0.38)]"
+              : "border-[#0f2a4a]/10 bg-white text-[#0f2a4a] hover:border-[#0284c7]/40 hover:bg-[#f2f8fe]/70"
+          }`;
+          const meta = tab.querySelector("[data-program-meta]");
+          if (meta) {
+            meta.className = `mt-0.5 block text-xs ${selected ? "text-white/85" : "text-[#526375]"}`;
+          }
+        });
+
+        const panelEl = document.getElementById("program-detail-panel");
+        const noteEl = document.getElementById("program-target-note");
+        const headEl = document.getElementById("program-headline");
+        const sumEl = document.getElementById("program-summary");
+        const listEl = document.getElementById("program-focus-list");
+        const stickyProg = document.getElementById("sticky-program-name");
+
+        if (noteEl) noteEl.textContent = program.targetNote;
+        if (headEl) headEl.textContent = program.headline;
+        if (sumEl) sumEl.textContent = program.summary;
+        if (stickyProg) stickyProg.textContent = program.label;
+        if (animate) triggerOnceClass(panelEl, "program-swap");
+
+        if (listEl) {
+          listEl.innerHTML = program.focusList
+            .map(
+              (item) =>
+                `<li class="flex items-start gap-2.5"><svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg><span>${item}</span></li>`
+            )
+            .join("");
+        }
+
+        const progWa = document.getElementById("program-wa-cta");
+        const progWaLabel = document.getElementById("program-wa-label");
+        const stickyWa = document.getElementById("sticky-wa-cta");
+        if (progWa) progWa.setAttribute("href", buildWa(branch, program.label));
+        if (progWaLabel) {
+          progWaLabel.textContent = branch
+            ? `Tanya Jadwal · ${branch.shortLabel}`
+            : "Tanya Jadwal via WA";
+        }
+        if (stickyWa) stickyWa.setAttribute("href", buildWa(branch, program.label));
+
+        syncInquiryBuilder(animate);
+      }
+
+      document.querySelectorAll("[data-branch-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeBranchId = btn.getAttribute("data-branch-btn") || "dempo";
+          const promptLabel = document.getElementById("branch-prompt-label");
+          if (promptLabel) {
+            promptLabel.textContent = "Cabang dipilih:";
+            promptLabel.className = "w-full sm:w-auto sm:mr-1 text-xs font-semibold uppercase tracking-[0.05em] text-[#526375]";
+          }
+          syncBranchUI();
+          trackEvent("select_branch", { branch: activeBranchId });
+        });
+      });
+
+      document.querySelectorAll("[data-program-tab]").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeProgramId = tab.getAttribute("data-program-tab") || "sd";
+          syncProgramUI(true);
+          trackEvent("select_program", { program: activeProgramId });
+        });
+      });
+
+      document.querySelectorAll("[data-hero-pill]").forEach((pill) => {
+        pill.addEventListener("click", () => {
+          const targetId = pill.getAttribute("data-hero-pill");
+          if (targetId) {
+            activeProgramId = targetId;
+            syncProgramUI(true);
+            trackEvent("hero_pill_click", { program: activeProgramId });
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-goal-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeGoalId = btn.getAttribute("data-goal-btn") || "pr";
+          syncInquiryBuilder(true);
+          trackEvent("select_inquiry_goal", { goal: activeGoalId });
+        });
+      });
+
+      document.querySelectorAll("[data-faq-btn]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = btn.getAttribute("data-faq-btn");
+          const answer = document.querySelector(`[data-faq-answer="${idx}"]`);
+          const chevron = document.querySelector(`[data-faq-chevron="${idx}"]`);
+          const isExpanded = btn.getAttribute("aria-expanded") === "true";
+
+          btn.setAttribute("aria-expanded", String(!isExpanded));
+          if (answer) answer.classList.toggle("hidden", isExpanded);
+          if (chevron) chevron.classList.toggle("rotate-180", !isExpanded);
+        });
+      });
+
+      const menuBtn = document.getElementById("mobile-menu-toggle");
+      const menuDrawer = document.getElementById("mobile-menu-drawer");
+      const iconOpen = document.getElementById("icon-menu-open");
+      const iconClose = document.getElementById("icon-menu-close");
+
+      function setMenuState(open) {
+        if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+        if (menuDrawer) menuDrawer.classList.toggle("hidden", !open);
+        if (iconOpen) iconOpen.classList.toggle("hidden", open);
+        if (iconClose) iconClose.classList.toggle("hidden", !open);
+      }
+
+      if (menuBtn) {
+        menuBtn.addEventListener("click", () => {
+          const currentlyOpen = menuBtn.getAttribute("aria-expanded") === "true";
+          setMenuState(!currentlyOpen);
+        });
+      }
+
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", () => setMenuState(false));
+      });
+
+      const stickyWrapper = document.getElementById("sticky-mobile-wrapper");
+      const stickyInner = document.getElementById("sticky-mobile-inner");
+      function syncStickyMobileBar() {
+        const show = window.scrollY > 360;
+        if (stickyWrapper) {
+          stickyWrapper.classList.toggle("opacity-0", !show);
+          stickyWrapper.classList.toggle("translate-y-full", !show);
+          stickyWrapper.classList.toggle("opacity-100", show);
+          stickyWrapper.classList.toggle("translate-y-0", show);
+        }
+        if (stickyInner) {
+          stickyInner.classList.toggle("pointer-events-none", !show);
+          stickyInner.classList.toggle("pointer-events-auto", show);
+        }
+      }
+      window.addEventListener("scroll", syncStickyMobileBar, { passive: true });
+      syncStickyMobileBar();
+
+      const revealEls = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window && revealEls.length > 0) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+    </script>
+  </body>
+</html>

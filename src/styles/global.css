@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/lora-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg-canvas: #ffffff;
+  --bg-tint: #f2f8fe;
+  --ink-navy: #0f2a4a;
+  --ink-body: #25364a;
+  --ink-muted: #526375;
+  --brand-cerulean: #0284c7;
+  --brand-sky: #0ea5e9;
+  --brand-gold: #f4b942;
+  --accent-wa: #15803d;
+}
+
+@theme inline {
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Lora", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-body);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  text-underline-position: from-font;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Soft upward-flowing sky mist inspired by the Bimbel Segaran logo swoosh */
+.hero-segaran-aura {
+  background:
+    radial-gradient(65% 75% at 78% 35%, rgba(14, 165, 233, 0.1) 0%, rgba(2, 132, 199, 0.03) 50%, transparent 78%),
+    linear-gradient(180deg, #f4f9fe 0%, #ffffff 68%);
+}
+
+/* Warm academic elevation: soft diffused depth, zero harsh boxy borders */
+.soft-btn {
+  border: 1px solid rgba(15, 42, 74, 0.14);
+  box-shadow: 0 8px 20px -6px rgba(15, 42, 74, 0.18);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.soft-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(15, 42, 74, 0.24);
+}
+
+.soft-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px -4px rgba(15, 42, 74, 0.18);
+}
+
+.soft-pill {
+  border: 1px solid rgba(15, 42, 74, 0.1);
+  box-shadow: 0 10px 26px -8px rgba(15, 42, 74, 0.16);
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.soft-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -8px rgba(15, 42, 74, 0.22);
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0.85;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes pillPop {
+  from {
+    opacity: 0.85;
+    transform: scale(0.97) translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes programSwap {
+  from {
+    opacity: 0.75;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes previewFlash {
+  0% {
+    background-color: #fef7e6;
+  }
+  100% {
+    background-color: #f9fbfd;
+  }
+}
+
+.hero-rise {
+  animation: heroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pill-pop {
+  animation: pillPop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.program-swap {
+  animation: programSwap 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.preview-flash {
+  animation: previewFlash 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal] {
+  opacity: 1;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+[data-reveal="left"] {
+  transform: translate3d(-8px, 0, 0);
+}
+
+[data-reveal="up"] {
+  transform: translate3d(0, 8px, 0);
+}
+
+[data-reveal].is-visible {
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .pill-pop,
+  .program-swap,
+  .preview-flash {
+    animation: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .soft-btn,
+  .soft-pill {
+    transition: none !important;
+  }
+}
+
+::selection {
+  background-color: #fde68a;
+  color: #0f2a4a;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--brand-cerulean);
+  outline-offset: 2px;
+}
