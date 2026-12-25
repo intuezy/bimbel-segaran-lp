@@ -125,7 +125,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
         <div class="mx-auto max-w-6xl px-4 pt-8 sm:px-6 md:pt-12">
           <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-8">
             <!-- Left: Hook, Relevance, Unified Branch Switcher, Single Primary CTA -->
-            <div class="lg:col-span-6 lg:pb-12">
+            <div class="hero-glide lg:col-span-6 lg:pb-12">
               <p class="mb-3 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[#b4822c]">
                 <svg class="h-3.5 w-3.5 text-[#f4b942]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z" />
@@ -247,7 +247,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
                 <a
                   href="#program"
                   data-hero-pill="tk"
-                  style="animation-delay: 60ms;"
+                  style="animation-delay: 180ms;"
                   class="soft-pill pill-pop hidden sm:flex absolute top-[38%] -left-2 lg:-left-6 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
                 >
                   <svg class="h-3.5 w-3.5 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -259,7 +259,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
                 <a
                   href="#program"
                   data-hero-pill="sma"
-                  style="animation-delay: 120ms;"
+                  style="animation-delay: 300ms;"
                   class="soft-pill pill-pop hidden sm:flex absolute top-[44%] -right-2 lg:-right-4 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
                 >
                   <svg class="h-3.5 w-3.5 shrink-0 text-[#b4822c]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -273,7 +273,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
                 <a
                   href="#program"
                   data-hero-pill="sd"
-                  style="animation-delay: 180ms;"
+                  style="animation-delay: 420ms;"
                   class="soft-pill pill-pop hidden sm:flex absolute bottom-[27%] -left-2 lg:-left-4 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
                 >
                   <svg class="h-3.5 w-3.5 shrink-0 text-[#0f2a4a]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -286,7 +286,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
                 <a
                   href="#program"
                   data-hero-pill="english"
-                  style="animation-delay: 240ms;"
+                  style="animation-delay: 540ms;"
                   class="soft-pill pill-pop hidden sm:flex absolute bottom-[13%] right-0 lg:-right-1 z-30 items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-xs font-bold text-[#0f2a4a] hover:bg-[#fef7e6]"
                 >
                   <svg class="h-3.5 w-3.5 shrink-0 text-[#0284c7]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -410,7 +410,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
               {ACADEMIC_PILLARS.map((pillar, idx) => (
                 <div
                   data-reveal="up"
-                  style={`transition-delay: ${idx * 80}ms;`}
+                  style={`transition-delay: ${idx * 140}ms;`}
                   class="flex items-start gap-5 py-6 sm:gap-7 sm:py-7"
                 >
                   <span class="font-display tabular-nums text-2xl font-bold leading-none text-[#0284c7] sm:text-3xl">
@@ -433,7 +433,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
 
       <!-- Academic Curriculum Index -->
       <section id="program" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-        <div class="max-w-[65ch]">
+        <div data-reveal="up" class="max-w-[65ch]">
           <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-4xl">
             Pilih Program Sesuai Jenjang Anak
           </h2>
@@ -444,6 +444,8 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
 
         <div class="mt-8 grid gap-8 pt-4 lg:grid-cols-12 lg:items-start">
           <div
+            data-reveal="up"
+            style="transition-delay: 120ms;"
             role="tablist"
             aria-label="Jenjang program belajar"
             class="flex flex-col gap-2.5 lg:col-span-4"
@@ -481,7 +483,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
             })}
           </div>
 
-          <div id="program-detail-panel" class="rounded-2xl border border-[#0f2a4a]/10 bg-[#f6fafe] p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.12)] sm:p-8 lg:col-span-8">
+          <div id="program-detail-panel" data-reveal="up" style="transition-delay: 240ms;" class="rounded-2xl border border-[#0f2a4a]/10 bg-[#f6fafe] p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.12)] sm:p-8 lg:col-span-8">
             <span
               id="program-target-note"
               class="inline-block rounded-full bg-[#fef3c7] px-3 py-1 text-xs font-bold text-[#92400e]"
@@ -541,7 +543,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
         <div class="mx-auto max-w-6xl px-4 sm:px-6">
           <div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
             <!-- Left: Remove Uncertainty Around Messaging Admin -->
-            <div class="lg:col-span-5">
+            <div data-reveal="left" class="lg:col-span-5">
               <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-3xl">
                 Tanya Jadwal Tanpa Ribet &amp; Tanpa Paksaan Daftar
               </h2>
@@ -563,7 +565,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
             </div>
 
             <!-- Right: 10-Second WhatsApp Message Builder -->
-            <div class="lg:col-span-7">
+            <div data-reveal="up" style="transition-delay: 150ms;" class="lg:col-span-7">
               <div class="rounded-2xl border border-[#0f2a4a]/10 bg-white p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.12)] sm:p-7">
                 <p class="text-xs font-bold uppercase tracking-[0.05em] text-[#526375]">
                   1. Pilih fokus kebutuhan anak:
@@ -626,7 +628,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
 
       <!-- 2 Official Locations -->
       <section id="lokasi" class="mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20">
-        <div class="max-w-[65ch]">
+        <div data-reveal="up" class="max-w-[65ch]">
           <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-4xl">
             2 Lokasi Bimbel Segaran di Palembang
           </h2>
@@ -636,10 +638,12 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
         </div>
 
         <div class="mt-10 grid gap-8 md:grid-cols-2">
-          {branchOrder.map((bId) => {
+          {branchOrder.map((bId, idx) => {
             const branch = BRANCHES[bId];
             return (
               <div
+                data-reveal="up"
+                style={`transition-delay: ${120 + idx * 140}ms;`}
                 class="rounded-2xl border border-[#0f2a4a]/10 bg-white p-6 shadow-[0_16px_40px_-16px_rgba(15,42,74,0.1)] sm:p-7"
               >
                 <span
@@ -718,7 +722,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
       <!-- FAQ Section -->
       <section id="faq" class="border-t border-[#dce4ee] bg-white py-14 md:py-20">
         <div class="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-12">
-          <div class="lg:col-span-4">
+          <div data-reveal="up" class="lg:col-span-4">
             <h2 class="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-[#0f2a4a] sm:text-3xl">
               Pertanyaan Orang Tua
             </h2>
@@ -741,7 +745,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
             </div>
           </div>
 
-          <div class="divide-y divide-[#dce4ee] border-y border-[#dce4ee] lg:col-span-8">
+          <div data-reveal="up" style="transition-delay: 140ms;" class="divide-y divide-[#dce4ee] border-y border-[#dce4ee] lg:col-span-8">
             {FAQS.map((faq, index) => {
               const isOpen = index === 0;
               return (
@@ -1176,6 +1180,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
 
       const revealEls = document.querySelectorAll("[data-reveal]");
       if ("IntersectionObserver" in window && revealEls.length > 0) {
+        document.documentElement.classList.add("js-motion");
         const revealObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
@@ -1185,7 +1190,7 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
               }
             });
           },
-          { threshold: 0.12 }
+          { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
         );
         revealEls.forEach((el) => revealObserver.observe(el));
       } else {

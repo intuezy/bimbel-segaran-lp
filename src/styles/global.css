@@ -126,8 +126,19 @@ a {
 
 @keyframes heroRise {
   from {
+    opacity: 0.6;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroTextGlide {
+  from {
     opacity: 0.85;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
@@ -137,8 +148,8 @@ a {
 
 @keyframes pillPop {
   from {
-    opacity: 0.85;
-    transform: scale(0.97) translate3d(0, 4px, 0);
+    opacity: 0.1;
+    transform: scale(0.96) translate3d(0, 10px, 0);
   }
   to {
     opacity: 1;
@@ -148,8 +159,8 @@ a {
 
 @keyframes programSwap {
   from {
-    opacity: 0.75;
-    transform: translate3d(0, 4px, 0);
+    opacity: 0.65;
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -167,49 +178,55 @@ a {
 }
 
 .hero-rise {
-  animation: heroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-glide {
+  animation: heroTextGlide 800ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .pill-pop {
-  animation: pillPop 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pillPop 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .program-swap {
-  animation: programSwap 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: programSwap 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .preview-flash {
-  animation: previewFlash 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: previewFlash 480ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-[data-reveal] {
+.js-motion [data-reveal] {
+  opacity: 0;
+  transition: opacity 850ms cubic-bezier(0.16, 1, 0.3, 1), transform 850ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.js-motion [data-reveal="left"] {
+  transform: translate3d(-18px, 0, 0);
+}
+
+.js-motion [data-reveal="up"] {
+  transform: translate3d(0, 22px, 0);
+}
+
+.js-motion [data-reveal].is-visible {
   opacity: 1;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-[data-reveal="left"] {
-  transform: translate3d(-8px, 0, 0);
-}
-
-[data-reveal="up"] {
-  transform: translate3d(0, 8px, 0);
-}
-
-[data-reveal].is-visible {
   transform: translate3d(0, 0, 0);
   will-change: auto;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise,
+  .hero-glide,
   .pill-pop,
   .program-swap,
   .preview-flash {
     animation: none !important;
   }
 
-  [data-reveal] {
+  .js-motion [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
