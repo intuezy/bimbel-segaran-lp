@@ -234,10 +234,12 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
                 </svg>
 
                 <img
-                  src="/images/hero-student.png"
+                  src="/images/hero-student.webp"
                   alt="Siswa Bimbel Segaran Palembang membawa buku pelajaran"
                   width="648"
                   height="920"
+                  fetchpriority="high"
+                  decoding="async"
                   class="hero-rise mx-auto block h-auto w-[245px] sm:w-[295px] lg:w-[320px] [filter:drop-shadow(0_18px_28px_rgba(15,42,74,0.14))]"
                 />
 
@@ -1077,6 +1079,44 @@ const generalWaUrl = `https://wa.me/6285609707582?text=${encodeURIComponent(
           activeGoalId = btn.getAttribute("data-goal-btn") || "pr";
           syncInquiryBuilder(true);
           trackEvent("select_inquiry_goal", { goal: activeGoalId });
+        });
+      });
+
+      [
+        ["#hero-wa-cta", "hero"],
+        ["[data-wa-nav]", "navbar"],
+        ["#mobile-drawer-wa", "mobile_drawer"],
+        ["#program-wa-cta", "program"],
+        ["#alur-wa-cta", "alur_builder"],
+        ["#faq-wa-cta", "faq"],
+        ["#sticky-wa-cta", "sticky_mobile"],
+      ].forEach(([selector, placement]) => {
+        const el = document.querySelector(selector);
+        if (el) {
+          el.addEventListener("click", () => {
+            trackEvent("click_whatsapp", {
+              placement,
+              branch: activeBranchId || "unset",
+              program: activeProgramId,
+            });
+          });
+        }
+      });
+
+      document.querySelectorAll("[data-track-event]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const ev = el.getAttribute("data-track-event") || "";
+          if (ev.startsWith("wa_card_")) {
+            trackEvent("click_whatsapp", {
+              placement: "location_card",
+              branch: ev.replace("wa_card_", ""),
+              program: activeProgramId,
+            });
+          } else if (ev.startsWith("maps_card_")) {
+            trackEvent("click_maps", {
+              branch: ev.replace("maps_card_", ""),
+            });
+          }
         });
       });
 
